@@ -1,0 +1,19 @@
+# Settings to manage and configure a Firebase App Hosting backend.
+# https://firebase.google.com/docs/app-hosting/configure
+#
+# This deploys ONLY the frontend (set the App Hosting root directory to "frontend").
+# The AI keys live on the separate backend service, never here.
+
+runConfig:
+  # Increase this value if you'd like to automatically spin up
+  # more instances in response to increased traffic.
+  maxInstances: 1
+
+env:
+  # Public URL of the deployed backend API (Cloud Run / Render / Railway).
+  # NEXT_PUBLIC_* values are inlined at build time, so make it available to BUILD.
+  - variable: NEXT_PUBLIC_API_URL
+    value: https://your-backend.example.com
+    availability:
+      - BUILD
+      - RUNTIME
